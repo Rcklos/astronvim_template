@@ -25,3 +25,19 @@ end
 
 require "lazy_setup"
 require "polish"
+
+-- Restore cursor on nvim exit
+vim.api.nvim_create_autocmd('VimLeave', {
+  callback = function()
+    vim.opt.guicursor = 'a:ver25'
+  end,
+})
+
+vim.cmd("set nofixendofline")
+vim.opt.diffopt:append("iwhiteeol")
+
+-- indent
+vim.o.tabstop = 4 -- A TAB character looks like 4 spaces
+vim.o.expandtab = true -- Pressing the TAB key will insert spaces instead of a TAB character
+vim.o.softtabstop = 4 -- Number of spaces inserted instead of a TAB character
+vim.o.shiftwidth = 4 -- Number of spaces inserted when indenting
