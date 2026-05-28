@@ -64,5 +64,25 @@ return {
             },
         }
     },
+    {
+        "AstroNvim/astrocore",
+        opts = function(_, opts)
+            local maps = opts.mappings
+
+            maps.n["<Leader>fn"] = {
+                function()
+                    require("snacks.notifier").show_history()
+                end,
+                desc = "Find notifications",
+            }
+
+            maps.n["<Leader>fN"] = {
+                function()
+                    require("snacks").picker.notifications()
+                end,
+                desc = "Find notifications (picker)",
+            }
+        end,
+    },
 
 }
