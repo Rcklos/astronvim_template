@@ -100,6 +100,22 @@ return {
       -- the key is the server that is being setup with `vim.lsp.config`
       -- rust_analyzer = false, -- setting a handler to false will disable the set up of that language server
     },
+    lsp_handlers = {
+      ["window/showMessage"] = function(_, result, ctx)
+        if not result or not result.message then return end
+
+        local client = ctx and ctx.client_id and vim.lsp.get_client_by_id(ctx.client_id)
+        local title = ("LSP%s"):format(client and (": " .. client.name) or "")
+        local levels = {
+          [vim.lsp.protocol.MessageType.Error] = vim.log.levels.ERROR,
+          [vim.lsp.protocol.MessageType.Warning] = vim.log.levels.WARN,
+          [vim.lsp.protocol.MessageType.Info] = vim.log.levels.INFO,
+          [vim.lsp.protocol.MessageType.Log] = vim.log.levels.DEBUG,
+        }
+
+        vim.notify(result.message, levels[result.type] or vim.log.levels.INFO, { title = title })
+      end,
+    },
     -- Configure buffer local auto commands to add when attaching a language server
     autocmds = {
       -- first key is the `augroup` to add the auto commands to (:h augroup)

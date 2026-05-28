@@ -28,6 +28,20 @@ return {
                     title = "SnacksPickerTitle",
                 },
             },
+            notifier = {
+                timeout = 6000,
+                width = { min = 40, max = 0.65 },
+                height = { min = 1, max = 0.8 },
+            },
+            styles = {
+                notification = {
+                    wo = {
+                        wrap = true,
+                        linebreak = true,
+                        breakindent = true,
+                    },
+                },
+            },
             scratch = {}
         },
         keys = {
@@ -37,6 +51,17 @@ return {
                 desc = "Toggle Scratch Buffer"
             },
             { "<leader>tS",  function() Snacks.scratch.select() end, desc = "Select Scratch Buffer" },
+            {
+                "<leader>fL",
+                function()
+                    Snacks.notifier.show_history({
+                        filter = function(notif)
+                            return type(notif.title) == "string" and vim.startswith(notif.title, "LSP")
+                        end,
+                    })
+                end,
+                desc = "Find LSP messages",
+            },
         }
     },
 
